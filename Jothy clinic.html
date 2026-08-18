@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jothy Clinic & Speciality Diabetes Centre | Puducherry</title>
+    <!-- Modern Typography & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --hosp-navy: #0a2540;
+            --hosp-blue: #0284c7;
+            --hosp-cyan: #06b6d4;
+            --hosp-teal: #0d9488;
+            --hosp-light-blue: #f0f9ff;
+            --hosp-accent-red: #ef4444;
+            --hosp-accent-gold: #f59e0b;
+            --hosp-dark: #0f172a;
+            --hosp-slate: #334155;
+            --hosp-card-bg: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-subtle: 0 4px 20px -2px rgba(2, 132, 199, 0.08);
+            --shadow-glow: 0 12px 35px -5px rgba(2, 132, 199, 0.18);
+            --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.05);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--hosp-slate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--hosp-blue);
+            border-radius: 4px;
+        }
+
+        /* Animations Keyframes */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+        }
+
+        @keyframes floatEffect {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.96); }
+        }
+
+        /* Emergency & Announcement Bar */
+        .hospital-alert-bar {
+            background: linear-gradient(90deg, var(--hosp-navy) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 10px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .opd-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34d399;
+            border-radius: 50%;
+            animation: pulseGlow 1.8s infinite;
+        }
+
+        .alert-info-text {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .alert-info-text span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Glassmorphism Navigation */
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .brand-logo img {
+            height: 68px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-title h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .brand-title p {
+            font-size: 0.72rem;
+            color: var(--hosp-teal);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 14px;
+        }
+
+        .nav-link button {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--hosp-slate);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .nav-link button:hover {
+            color: var(--hosp-blue);
+        }
+
+        .nav-link button.active {
+            background: var(--hosp-card-bg);
+            color: var(--hosp-blue);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-action-btns {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-emergency {
+            background: #fef2f2;
+            color: var(--hosp-accent-red);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            border: 1px solid #fecaca;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-emergency:hover {
+            background: var(--hosp-accent-red);
+            color: white;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-hosp-primary {
+            background: linear-gradient(135deg, var(--hosp-navy) 0%, var(--hosp-blue) 100%);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(10, 37, 64, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-hosp-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+        }
+
+        /* Dynamic View Display */
+        .page-tab-content {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hospital Hero Section */
+        .hero-hospital {
+            position: relative;
+            padding: 70px 5% 90px;
+            max-width: 1440px;
+            margin: 0 auto;
+            background: 
+                radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 10% 80%, rgba(13, 148, 136, 0.08) 0%, transparent 40%);
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .trust-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--hosp-light-blue);
+            border: 1px solid #bae6fd;
+            padding: 6px 16px;
+            border-radius: 30px;
+            color: var(--hosp-blue);
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-title-main {
+            font-size: 3.4rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+            line-height: 1.12;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-title-main span {
+            background: linear-gradient(135deg, var(--hosp-blue), var(--hosp-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 30px;
+            max-width: 620px;
+        }
+
+        /* Clinical Highlights Bar */
+        .clinical-badges {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--hosp-dark);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .badge-item i {
+            color: var(--hosp-teal);
+        }
+
+        /* Hospital Booking Card */
+        .hospital-card-glass {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-glow);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hospital-card-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--hosp-blue), var(--hosp-teal));
+        }
+
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-header-flex h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+        }
+
+        .consultation-fee-tag {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border: 1px solid #a7f3d0;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group-hosp {
+            margin-bottom: 16px;
+        }
+
+        .form-group-hosp label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--hosp-navy);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control-hosp {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            transition: var(--transition);
+            background: #f8fafc;
+            color: var(--hosp-dark);
+        }
+
+        .form-control-hosp:focus {
+            outline: none;
+            border-color: var(--hosp-blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+        }
+
+        /* Hospital Counter Metrics */
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .metric-box h4 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .metric-box p {
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Clinical Section General */
+        .section-padding {
+            padding: 80px 5%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 50px;
+        }
+
+        .section-kicker {
+            color: var(--hosp-teal);
+            font-weight: 800;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title-hosp {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+            letter-spacing: -0.5px;
+        }
+
+        /* Hospital Department Cards & Effects */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .dept-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-glow);
+            border-color: #bae6fd;
+        }
+
+        .dept-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--hosp-blue), var(--hosp-teal));
+            transition: var(--transition);
+        }
+
+        .dept-card:hover::after {
+            width: 100%;
+        }
+
+        .dept-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: var(--hosp-light-blue);
+            color: var(--hosp-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .dept-card:hover .dept-icon-box {
+            background: var(--hosp-blue);
+            color: white;
+        }
+
+        .dept-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--hosp-navy);
+            margin-bottom: 10px;
+        }
+
+        .dept-card p {
+            font-size: 0.92rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .dept-link {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--hosp-blue);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .dept-card:hover .dept-link {
+            gap: 10px;
+            color: var(--hosp-teal);
+        }
+
+        /* Doctor Profile Card (Hospital Standard) */
+        .doctor-banner-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+        }
+
+        .doctor-avatar-container {
+            border-radius: 18px;
+            height: 380px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            box-shadow: var(--shadow-subtle);
+            background: #f1f5f9;
+        }
+
+        .doctor-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .verified-doctor-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--hosp-teal);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.4);
+            z-index: 2;
+        }
+
+        .doctor-details h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+            margin-bottom: 4px;
+        }
+
+        .doctor-spec {
+            font-size: 1.05rem;
+            color: var(--hosp-blue);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .doctor-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .doctor-tag-pill {
+            background: #f1f5f9;
+            color: var(--hosp-slate);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Google Reviews Showcase Section */
+        .google-reviews-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #e2e8f0;
+        }
+
+        .rating-overview-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .rating-score-box {
+            text-align: center;
+            background: var(--hosp-light-blue);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            border: 1px solid #bae6fd;
+        }
+
+        .score-num {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--hosp-navy);
+            line-height: 1;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .star-row {
+            color: var(--hosp-accent-gold);
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+
+        .progress-bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rating-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .bar-bg {
+            flex-grow: 1;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--hosp-accent-gold);
+            border-radius: 10px;
+        }
+
+        .review-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .patient-review-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .patient-review-card:hover {
+            transform: translateY(-4px);
+            background: white;
+            box-shadow: var(--shadow-card);
+            border-color: #cbd5e1;
+        }
+
+        .google-verified-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        /* Hospital Timings & Location Grid */
+        .location-section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .hospital-info-box {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-card);
+        }
+
+        .info-box-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-box-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--hosp-light-blue);
+            color: var(--hosp-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .timings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .timings-table tr {
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .timings-table td {
+            padding: 12px 0;
+            font-size: 0.92rem;
+        }
+
+        .timings-table td.day-col {
+            font-weight: 700;
+            color: var(--hosp-navy);
+        }
+
+        .timings-table td.time-col {
+            text-align: right;
+            font-weight: 800;
+            color: var(--hosp-teal);
+        }
+
+        /* Floating Emergency Action Button */
+        .floating-emergency-bar {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--hosp-navy);
+            color: white;
+            padding: 8px 10px 8px 20px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(10, 37, 64, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: floatEffect 4s ease-in-out infinite;
+        }
+
+        .floating-phone-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--hosp-teal);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(13, 148, 136, 0.6);
+            transition: var(--transition);
+        }
+
+        .floating-phone-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modal Popup System */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+            padding: 36px;
+            text-align: center;
+            box-shadow: var(--shadow-glow);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-icon-success {
+            width: 70px;
+            height: 70px;
+            background: #ecfdf5;
+            color: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--hosp-navy);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 70px 5% 30px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content-grid {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand-title {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .footer-col-title {
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-list a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-list a:hover {
+            color: var(--hosp-teal);
+            padding-left: 6px;
+        }
+
+        .footer-bottom-bar {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-layout, .doctor-banner-card, .rating-overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doctor-avatar-container {
+                height: 320px;
+            }
+
+            .footer-content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hospital-alert-bar {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .hero-title-main {
+                font-size: 2.4rem;
+            }
+
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Emergency & OPD Live Status Header Bar -->
+    <div class="hospital-alert-bar">
+        <div class="opd-status">
+            <span class="pulse-dot"></span>
+            OPD CONSULTATIONS OPEN TODAY UNTIL 11:00 PM
+        </div>
+        <div class="alert-info-text">
+            <span><i class="fa-solid fa-location-dot"></i> Mudaliarpet, Puducherry</span>
+            <span><i class="fa-solid fa-phone"></i> Direct Line: 090037 37399</span>
+            <span style="color: var(--hosp-accent-gold);"><i class="fa-solid fa-circle-exclamation"></i> Holiday Notice: Aug 15 Independence Day Schedule Applies</span>
+        </div>
+    </div>
+
+    <!-- Glassmorphism Hospital Navbar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="#" class="brand-logo" onclick="switchTab('home')">
+                <img src="LOGO.png" alt="Jothy Clinic Logo">
+                <div class="brand-title">
+                    <h1>JOTHY CLINIC</h1>
+                    <p>Diabetes & General Care Hospital</p>
+                </div>
+            </a>
+
+            <ul class="nav-menu">
+                <li class="nav-link"><button id="btn-tab-home" class="active" onclick="switchTab('home')">Overview</button></li>
+                <li class="nav-link"><button id="btn-tab-services" onclick="switchTab('services')">Specialities OPD</button></li>
+                <li class="nav-link"><button id="btn-tab-doctor" onclick="switchTab('doctor')">Doctor Profile</button></li>
+                <li class="nav-link"><button id="btn-tab-reviews" onclick="switchTab('reviews')">Patient Feedback</button></li>
+                <li class="nav-link"><button id="btn-tab-contact" onclick="switchTab('contact')">Directions & Hours</button></li>
+            </ul>
+
+            <div class="nav-action-btns">
+                <a href="tel:09003737399" class="btn-emergency">
+                    <i class="fa-solid fa-phone-volume"></i> Emergency OPD Call
+                </a>
+                <button class="btn-hosp-primary" onclick="switchTab('booking')">
+                    <i class="fa-solid fa-calendar-check"></i> Book OPD Visit
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TAB 1: OVERVIEW / HOME -->
+    <div id="tab-home" class="page-tab-content active">
+        <!-- Hero Section -->
+        <section class="hero-hospital">
+            <div class="hero-layout">
+                <div>
+                    <div class="trust-tag">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Puducherry's Top Rated Diabetologist & OPD Care
+                    </div>
+                    <h1 class="hero-title-main">Advanced Clinical Care & <span>Diabetology Centre</span></h1>
+                    <p class="hero-desc">Delivering compassionate medical consultation, comprehensive diabetes management, wound care, and full outpatient pharmacy services in Mudaliarpet.</p>
+                    
+                    <div class="clinical-badges">
+                        <div class="badge-item"><i class="fa-solid fa-circle-check"></i> General OPD Check-ups</div>
+                        <div class="badge-item"><i class="fa-solid fa-circle-check"></i> Specialized Diabetes Care</div>
+                        <div class="badge-item"><i class="fa-solid fa-circle-check"></i> Nursing & Wound Dressing</div>
+                        <div class="badge-item"><i class="fa-solid fa-circle-check"></i> On-Site Pharmacy</div>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <button class="btn-hosp-primary" style="padding: 14px 28px; font-size: 1rem;" onclick="switchTab('booking')">
+                            <i class="fa-solid fa-user-doctor"></i> Book Appointment (₹150 Fee)
+                        </button>
+                        <a href="tel:09003737399" class="btn-emergency" style="padding: 14px 24px; font-size: 1rem;">
+                            <i class="fa-solid fa-phone"></i> Call 090037 37399
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric-box">
+                            <h4>4.9 / 5 ★</h4>
+                            <p>184 Verified Reviews</p>
+                        </div>
+                        <div class="metric-box">
+                            <h4>10+ Yrs</h4>
+                            <p>Doctor Expertise</p>
+                        </div>
+                        <div class="metric-box">
+                            <h4>11:00 PM</h4>
+                            <p>Open Late Evening</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hospital Interactive OPD Express Booking Form -->
+                <div class="hospital-card-glass">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--hosp-blue); margin-right: 8px;"></i> Instant OPD Slot</h3>
+                        <span class="consultation-fee-tag">Fee: ₹150 Only</span>
+                    </div>
+
+                    <form onsubmit="handleFormSubmission(event)">
+                        <div class="form-group-hosp">
+                            <label>Patient Full Name</label>
+                            <input type="text" class="form-control-hosp" placeholder="Enter patient name" required>
+                        </div>
+                        
+                        <div class="form-grid-2">
+                            <div class="form-group-hosp">
+                                <label>Contact Number</label>
+                                <input type="tel" class="form-control-hosp" placeholder="Mobile number" required>
+                            </div>
+                            <div class="form-group-hosp">
+                                <label>Select Department</label>
+                                <select class="form-control-hosp">
+                                    <option>General OPD Check-up</option>
+                                    <option>Diabetologist Consultation</option>
+                                    <option>Wound Dressing Care</option>
+                                    <option>Diet & Counselling</option>
+                                    <option>Nursing / Injections</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group-hosp">
+                                <label>Preferred Date</label>
+                                <input type="date" class="form-control-hosp" required>
+                            </div>
+                            <div class="form-group-hosp">
+                                <label>Visit Slot</label>
+                                <select class="form-control-hosp">
+                                    <option>Evening OPD (06:00 PM - 08:30 PM)</option>
+                                    <option>Night OPD (08:30 PM - 11:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-hosp-primary" style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px; font-size: 1rem;">
+                            <i class="fa-solid fa-paper-plane"></i> Confirm OPD Booking Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clinical Departments Grid Section -->
+        <section class="section-padding">
+            <div class="section-header-center">
+                <span class="section-kicker">Clinical Specialities</span>
+                <h2 class="section-title-hosp">Comprehensive OPD & Healthcare Services</h2>
+                <p style="color: #64748b; margin-top: 10px;">Providing patient-focused diagnoses, wound management, and chronic illness control.</p>
+            </div>
+
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <div>
+                        <div class="dept-icon-box"><i class="fa-solid fa-stethoscope"></i></div>
+                        <h3>General Check-ups & OPD</h3>
+                        <p>Complete outpatient physical evaluations, treatment for viral infections, fever management, and ongoing family wellness checks.</p>
+                    </div>
+                    <a href="#" class="dept-link" onclick="switchTab('services')">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="dept-card">
+                    <div>
+                        <div class="dept-icon-box" style="background: #ccfbf1; color: var(--hosp-teal);"><i class="fa-solid fa-syringe"></i></div>
+                        <h3>Diabetologist Care</h3>
+                        <p>Specialized Type 1 & Type 2 Diabetes management, blood sugar profiling, metabolic care, and preventative complication strategies.</p>
+                    </div>
+                    <a href="#" class="dept-link" onclick="switchTab('services')">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="dept-card">
+                    <div>
+                        <div class="dept-icon-box"><i class="fa-solid fa-user-nurse"></i></div>
+                        <h3>Nursing & OPD Support</h3>
+                        <p>Qualified nursing staff for IM injection administration, routine blood pressure monitoring, vital tracking, and fluid recovery.</p>
+                    </div>
+                    <a href="#" class="dept-link" onclick="switchTab('services')">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="dept-card">
+                    <div>
+                        <div class="dept-icon-box"><i class="fa-solid fa-bandage"></i></div>
+                        <h3>Wound Care Dressing</h3>
+                        <p>Sterile wound dressing, diabetic foot care, post-surgical dressing maintenance, and antiseptic ulcer treatment procedures.</p>
+                    </div>
+                    <a href="#" class="dept-link" onclick="switchTab('services')">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="dept-card">
+                    <div>
+                        <div class="dept-icon-box"><i class="fa-solid fa-capsules"></i></div>
+                        <h3>Pharmacy Services</h3>
+                        <p>Fully stocked in-house pharmacy providing authentic prescribed medication, diabetes testing strips, and health care supplies.</p>
+                    </div>
+                    <a href="#" class="dept-link" onclick="switchTab('services')">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="dept-card">
+                    <div>
+                        <div class="dept-icon-box"><i class="fa-solid fa-comments"></i></div>
+                        <h3>Diet & Lifestyle Counselling</h3>
+                        <p>Tailored dietary plans for diabetic patients, weight loss protocols, hypertension prevention, and patient wellness guidance.</p>
+                    </div>
+                    <a href="#" class="dept-link" onclick="switchTab('services')">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Showcase Card -->
+        <section class="section-padding" style="padding-top: 0;">
+            <div class="doctor-banner-card">
+                <div class="doctor-avatar-container">
+                    <div class="verified-doctor-badge"><i class="fa-solid fa-check"></i></div>
+                    <img src="doctor.jpg" alt="Dr. A. Surender" class="doctor-img">
+                </div>
+                <div class="doctor-details">
+                    <div class="doctor-tags">
+                        <span class="doctor-tag-pill">M.B.B.S. General Medicine</span>
+                        <span class="doctor-tag-pill">Diabetologist Specialist</span>
+                        <span class="doctor-tag-pill">10+ Years Experience</span>
+                    </div>
+                    <h3>Dr. A. Surender</h3>
+                    <p class="doctor-spec">Lead General Physician & Consultant Diabetologist</p>
+                    <p style="color: var(--hosp-slate); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.7;">
+                        Highly regarded across Puducherry for taking time to understand patient medical history, clearly diagnosing symptoms, and delivering cost-effective treatment. Specializes in long-term diabetes management and acute illness care.
+                    </p>
+                    <div style="display: flex; gap: 14px;">
+                        <button class="btn-hosp-primary" onclick="switchTab('doctor')">View Complete Profile</button>
+                        <button class="btn-emergency" style="background: white;" onclick="switchTab('booking')">Schedule Visit</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 2: SPECIALITIES & SERVICES -->
+    <div id="tab-services" class="page-tab-content">
+        <section class="section-padding">
+            <div class="section-header-center">
+                <span class="section-kicker">Hospital Offerings</span>
+                <h2 class="section-title-hosp">Full Medical OPD & Treatment Index</h2>
+                <p style="color: #64748b; margin-top: 10px;">Consultation fees start at an accessible ₹150 for all Puducherry residents.</p>
+            </div>
+
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <div class="dept-icon-box"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3>General Health Consultation</h3>
+                    <p>Comprehensive clinical check-ups, diagnostic testing recommendation, viral fever management, and acute infection protocols.</p>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>Diabetes & Thyroid Management</h3>
+                    <p>Continuous blood glucose screening, HbA1c review, insulin regimen adjustment, and targeted thyroid disease management.</p>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon-box"><i class="fa-solid fa-syringe"></i></div>
+                    <h3>Nursing & Injection Services</h3>
+                    <p>Intramuscular injections, IV fluid administration, standard blood pressure checks, and emergency primary care nursing.</p>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon-box"><i class="fa-solid fa-bandage"></i></div>
+                    <h3>Wound Care Dressing</h3>
+                    <p>Aseptic wound dressing, ulcer treatment, burn care, diabetic foot ulcer management, and suture removal protocols.</p>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon-box"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                    <h3>In-House Pharmacy</h3>
+                    <p>On-site dispensing of prescribed pharmaceuticals, specialized diabetes devices, lancets, and immediate patient medication support.</p>
+                </div>
+
+                <div class="dept-card">
+                    <div class="dept-icon-box"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h3>Diet Advice & Patient Counselling</h3>
+                    <p>Structured diet charts for diabetes control, hypertension nutrition advice, obesity counselling, and lifestyle modification plans.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 3: DOCTOR PROFILE -->
+    <div id="tab-doctor" class="page-tab-content">
+        <section class="section-padding">
+            <div class="section-header-center">
+                <span class="section-kicker">Medical Leadership</span>
+                <h2 class="section-title-hosp">Meet Our Clinical Specialist</h2>
+            </div>
+
+            <div class="doctor-banner-card">
+                <div class="doctor-avatar-container">
+                    <div class="verified-doctor-badge"><i class="fa-solid fa-check"></i></div>
+                    <img src="doctor.jpg" alt="Dr. A. Surender" class="doctor-img">
+                </div>
+                <div class="doctor-details">
+                    <div class="doctor-tags">
+                        <span class="doctor-tag-pill">Lead Physician</span>
+                        <span class="doctor-tag-pill">Diabetologist</span>
+                        <span class="doctor-tag-pill">Puducherry Medical Practice</span>
+                    </div>
+                    <h3>Dr. A. Surender</h3>
+                    <p class="doctor-spec">Consultant Physician & Diabetology Specialist</p>
+                    <p style="color: var(--hosp-slate); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.7;">
+                        Dr. A. Surender brings over a decade of clinical experience in managing outpatient care, acute medical illnesses, and complex metabolic disorders. Known for a friendly consultation style, patient education on dietary habits, and accurate medical solutions.
+                    </p>
+                    <ul style="list-style: none; margin-bottom: 24px; font-size: 0.92rem; color: var(--hosp-slate);">
+                        <li style="margin-bottom: 8px;"><i class="fa-solid fa-circle-check" style="color: var(--hosp-teal); margin-right: 8px;"></i> Expertise in Type 1 & Type 2 Diabetes management</li>
+                        <li style="margin-bottom: 8px;"><i class="fa-solid fa-circle-check" style="color: var(--hosp-teal); margin-right: 8px;"></i> Personalized diet planning and patient mental counselling</li>
+                        <li><i class="fa-solid fa-circle-check" style="color: var(--hosp-teal); margin-right: 8px;"></i> Affordable consultation fee: ₹150</li>
+                    </ul>
+                    <button class="btn-hosp-primary" onclick="switchTab('booking')">Book OPD Consultation</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 4: PATIENT REVIEWS -->
+    <div id="tab-reviews" class="page-tab-content">
+        <section class="section-padding">
+            <div class="section-header-center">
+                <span class="section-kicker">Patient Testimonials</span>
+                <h2 class="section-title-hosp">Verified Google Reviews Summary</h2>
+            </div>
+
+            <div class="google-reviews-card">
+                <div class="rating-overview-grid">
+                    <div class="rating-score-box">
+                        <div class="score-num">4.9</div>
+                        <div class="star-row">★★★★★</div>
+                        <p style="font-size: 0.88rem; font-weight: 700; color: var(--hosp-navy);">Based on 184 Reviews</p>
+                    </div>
+
+                    <div class="progress-bar-group">
+                        <div class="rating-bar-item">
+                            <span>5 Stars</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+                            <span>95%</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>4 Stars</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 4%;"></div></div>
+                            <span>4%</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>3 Stars</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 1%;"></div></div>
+                            <span>1%</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>2 / 1 Stars</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div>
+                            <span>0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Reviews Cards -->
+                <div class="review-cards-grid">
+                    <div class="patient-review-card">
+                        <div>
+                            <div style="color: var(--hosp-accent-gold); font-size: 1rem; margin-bottom: 8px;">★★★★★</div>
+                            <p style="font-style: italic; color: var(--hosp-slate); font-size: 0.95rem;">"Very supportive staff and Knowledgeable Doctor Sir also ambience is very good."</p>
+                        </div>
+                        <div class="google-verified-tag">
+                            <i class="fa-brands fa-google" style="color: #4285F4;"></i> Verified Google Review
+                        </div>
+                    </div>
+
+                    <div class="patient-review-card">
+                        <div>
+                            <div style="color: var(--hosp-accent-gold); font-size: 1rem; margin-bottom: 8px;">★★★★★</div>
+                            <p style="font-style: italic; color: var(--hosp-slate); font-size: 0.95rem;">"Highly recommend it to anyone seeking quality healthcare."</p>
+                        </div>
+                        <div class="google-verified-tag">
+                            <i class="fa-brands fa-google" style="color: #4285F4;"></i> Verified Google Review
+                        </div>
+                    </div>
+
+                    <div class="patient-review-card">
+                        <div>
+                            <div style="color: var(--hosp-accent-gold); font-size: 1rem; margin-bottom: 8px;">★★★★★</div>
+                            <p style="font-style: italic; color: var(--hosp-slate); font-size: 0.95rem;">"Very friendly, good service and very supportive staffs"</p>
+                        </div>
+                        <div class="google-verified-tag">
+                            <i class="fa-brands fa-google" style="color: #4285F4;"></i> Verified Google Review
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 5: APPOINTMENT BOOKING -->
+    <div id="tab-booking" class="page-tab-content">
+        <section class="section-padding">
+            <div class="section-header-center">
+                <span class="section-kicker">Online OPD Portal</span>
+                <h2 class="section-title-hosp">Schedule Consultation Visit</h2>
+                <p style="color: #64748b; margin-top: 8px;">Consultation fee: ₹150. Walk-ins are also welcome during OPD hours.</p>
+            </div>
+
+            <div style="max-width: 720px; margin: 0 auto;" class="hospital-card-glass">
+                <form onsubmit="handleFormSubmission(event)">
+                    <div class="form-grid-2">
+                        <div class="form-group-hosp">
+                            <label>Patient Full Name</label>
+                            <input type="text" class="form-control-hosp" placeholder="Patient name" required>
+                        </div>
+                        <div class="form-group-hosp">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control-hosp" placeholder="10-digit mobile number" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group-hosp">
+                            <label>Preferred Visit Date</label>
+                            <input type="date" class="form-control-hosp" required>
+                        </div>
+                        <div class="form-group-hosp">
+                            <label>Preferred Time Slot</label>
+                            <select class="form-control-hosp">
+                                <option>Evening Slot: 06:00 PM - 08:00 PM</option>
+                                <option>Night Slot: 08:00 PM - 10:00 PM</option>
+                                <option>Late Slot: 10:00 PM - 11:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group-hosp">
+                        <label>Reason for Visit / Main Health Issue</label>
+                        <textarea class="form-control-hosp" rows="4" placeholder="Mention symptoms (e.g. High blood sugar, fever, wound dressing, prescription refill)"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-hosp-primary" style="width: 100%; justify-content: center; padding: 14px; font-size: 1.05rem;">
+                        <i class="fa-solid fa-calendar-check"></i> Submit Booking Request
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 6: CONTACT & LOCATION -->
+    <div id="tab-contact" class="page-tab-content">
+        <section class="section-padding">
+            <div class="section-header-center">
+                <span class="section-kicker">Reach Us Easily</span>
+                <h2 class="section-title-hosp">Location & Operating Hours</h2>
+            </div>
+
+            <div class="location-section-grid">
+                <div class="hospital-info-box">
+                    <div class="info-box-header">
+                        <div class="info-box-icon"><i class="fa-solid fa-hospital-user"></i></div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--hosp-navy);">Clinic Address</h3>
+                            <p style="font-size: 0.85rem; color: #64748b;">Mudaliarpet, Puducherry</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.95rem; line-height: 1.7; color: var(--hosp-slate); margin-bottom: 20px;">
+                        <strong>JOTHY CLINIC</strong><br>
+                        No 17, Rodiarmill Street,<br>
+                        Near AFT Mill, Bharathidasan Nagar,<br>
+                        Mudaliarpet, Puducherry, 605004.
+                    </p>
+                    <p style="font-size: 0.95rem; margin-bottom: 20px; font-weight: 700;">
+                        <i class="fa-solid fa-phone" style="color: var(--hosp-blue); margin-right: 8px;"></i>
+                        <a href="tel:09003737399" style="color: var(--hosp-blue); text-decoration: none;">090037 37399</a>
+                    </p>
+                    <a href="https://maps.google.com/?q=Jothy+Clinic+Mudaliarpet+Puducherry" target="_blank" class="btn-hosp-primary" style="width: 100%; justify-content: center; text-decoration: none;">
+                        <i class="fa-solid fa-location-arrow"></i> Open Google Maps Directions
+                    </a>
+                </div>
+
+                <div class="hospital-info-box">
+                    <div class="info-box-header">
+                        <div class="info-box-icon" style="background: #ccfbf1; color: var(--hosp-teal);"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--hosp-navy);">OPD Operating Timings</h3>
+                            <p style="font-size: 0.85rem; color: #64748b;">Daily Consultation Schedule</p>
+                        </div>
+                    </div>
+                    
+                    <table class="timings-table">
+                        <tr>
+                            <td class="day-col">Monday – Saturday</td>
+                            <td class="time-col">06:00 PM – 11:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td class="day-col">Sunday</td>
+                            <td class="time-col">06:00 PM – 11:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td class="day-col">Public Holidays (e.g. Aug 15)</td>
+                            <td class="time-col" style="color: var(--hosp-accent-gold);">Holiday Hours May Apply</td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-top: 24px; background: var(--hosp-light-blue); padding: 14px; border-radius: 12px; font-size: 0.85rem; color: var(--hosp-blue);">
+                        <i class="fa-solid fa-info-circle" style="margin-right: 6px;"></i> Walk-in consultations are accepted throughout evening operating hours.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Emergency Button -->
+    <div class="floating-emergency-bar">
+        <div>
+            <div style="font-size: 0.72rem; opacity: 0.8; text-transform: uppercase; font-weight: 700;">OPD Line</div>
+            <div style="font-size: 0.88rem; font-weight: 800;">090037 37399</div>
+        </div>
+        <a href="tel:09003737399" class="floating-phone-btn" title="Call Clinic Now">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Booking Confirmation Modal Popup -->
+    <div id="booking-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon-success">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--hosp-navy); margin-bottom: 10px;">OPD Slot Requested!</h3>
+            <p style="color: var(--hosp-slate); font-size: 0.95rem; margin-bottom: 24px;">
+                Thank you for contacting <strong>Jothy Clinic</strong>. Our reception team will review your preferred date/time and confirm via call/SMS shortly.
+            </p>
+            <button class="btn-hosp-primary" style="width: 100%; justify-content: center;" onclick="closeModal()">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Hospital Footer -->
+    <footer>
+        <div class="footer-content-grid">
+            <div>
+                <div class="footer-brand-title">JOTHY CLINIC</div>
+                <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                    Puducherry's trusted multi-service outpatient clinic and diabetes management centre. Providing clinical excellence with care and integrity.
+                </p>
+                <div style="color: var(--hosp-accent-gold); font-weight: 700; font-size: 0.9rem;">
+                    ★ 4.9 Rating based on 184 Google Patient Reviews
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Navigation</div>
+                <ul class="footer-list">
+                    <li><a href="#" onclick="switchTab('home')">Overview</a></li>
+                    <li><a href="#" onclick="switchTab('services')">Specialities OPD</a></li>
+                    <li><a href="#" onclick="switchTab('doctor')">Doctor Profile</a></li>
+                    <li><a href="#" onclick="switchTab('reviews')">Patient Feedback</a></li>
+                    <li><a href="#" onclick="switchTab('booking')">Book Visit</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">OPD Services</div>
+                <ul class="footer-list">
+                    <li><a href="#" onclick="switchTab('services')">Diabetes Care</a></li>
+                    <li><a href="#" onclick="switchTab('services')">General Check-ups</a></li>
+                    <li><a href="#" onclick="switchTab('services')">Wound Dressing</a></li>
+                    <li><a href="#" onclick="switchTab('services')">Pharmacy Services</a></li>
+                    <li><a href="#" onclick="switchTab('services')">Diet Counselling</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Hospital Address</div>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                    <i class="fa-solid fa-location-dot" style="color: var(--hosp-teal); margin-right: 8px;"></i>
+                    No 17, Rodiarmill Street, near AFT mill, Mudaliarpet, Puducherry, 605004
+                </p>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                    <i class="fa-solid fa-phone" style="color: var(--hosp-teal); margin-right: 8px;"></i>
+                    090037 37399
+                </p>
+                <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">
+                    <i class="fa-solid fa-clock" style="margin-right: 6px;"></i> Closes daily at 11:00 PM
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <p>&copy; 2026 Jothy Clinic Puducherry. All rights reserved.</p>
+            <p>Advanced Professional Medical OPD & Diabetology Portal</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Navigation & Modal Scripts -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.page-tab-content');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            const activeTab = document.getElementById('tab-' + tabId);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            // Update nav buttons
+            const buttons = document.querySelectorAll('.nav-menu button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById('btn-tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            // Scroll smooth to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            document.getElementById('booking-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
